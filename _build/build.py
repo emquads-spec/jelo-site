@@ -12,7 +12,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-from content import SITE, REGIONS, TOPICS, SERVICES, STEPS, REGION_IMAGES, LOCAL_IMAGES  # noqa: E402
+from content import SITE, REGIONS, TOPICS, SERVICES, STEPS, REGION_IMAGES, LOCAL_IMAGES, TOPIC_PAGE_IMAGES, CARD_IMAGES  # noqa: E402
 
 SPRITE = open(os.path.join(HERE, "sprite.html"), encoding="utf-8").read()
 TODAY = datetime.date.today().isoformat()
@@ -56,6 +56,10 @@ EYE = ('<svg class="{cls} eye" viewBox="236.82 41.45 35.57 20.89" aria-hidden="t
        '<g clip-path="url(#eye-clip)"><circle class="eye__pupil" cx="254.59" cy="51.89" r="7.67" style="fill: var(--eye-pupil, #950000)"/></g>'
        '</svg>')
 TEL = f'tel:{SITE["phone_link"]}'
+
+
+def have_img(rel):
+    return os.path.exists(os.path.join(ROOT, "assets", "images", rel))
 
 
 def call_button(extra=""):
@@ -324,7 +328,13 @@ def topic_cards(region=None):
     for t in TOPICS:
         href = f'/{region["slug"]}/{t["slug"]}/' if region else f'/{t["slug"]}/'
         title = t["name"]
-        img, alt = (f'local/{region["slug"]}-{t["slug"]}.webp', LOCAL_IMAGES[(region["slug"], t["slug"])]) if region and (region["slug"], t["slug"]) in LOCAL_IMAGES else (t["image"], t["alt"])
+        key = (region["slug"], t["slug"]) if region else None
+        if key and key in CARD_IMAGES and have_img(f'local/card-{key[0]}-{key[1]}.webp'):
+            img, alt = f'local/card-{key[0]}-{key[1]}.webp', CARD_IMAGES[key]
+        elif key and key in LOCAL_IMAGES and have_img(f'local/{key[0]}-{key[1]}.webp'):
+            img, alt = f'local/{key[0]}-{key[1]}.webp', LOCAL_IMAGES[key]
+        else:
+            img, alt = t["image"], t["alt"]
         cards.append(f"""          <li>
             <a class="card card--link" href="{href}">
               <img class="card__img" src="/assets/images/{img}" width="900" height="600" alt="{e(alt)}" loading="lazy">
@@ -483,7 +493,9 @@ def build_topic(t):
     path = f'/{t["slug"]}/'
     items = [("Home", "/"), (t["name"], None)]
     body = "\n\n".join([
-        page_hero(items, t["eyebrow"], t["h1"], t["intro"], t["image"], t["alt"]),
+        page_hero(items, t["eyebrow"], t["h1"], t["intro"],
+                  *((f'local/topic-{t["slug"]}.webp', TOPIC_PAGE_IMAGES[t["slug"]])
+                    if t["slug"] in TOPIC_PAGE_IMAGES and have_img(f'local/topic-{t["slug"]}.webp') else (t["image"], t["alt"]))),
         ideas_section(t, "What we can print for you."),
         steps_section(),
         faq_section(t["faqs"]),
@@ -498,7 +510,7 @@ def build_topic(t):
 def build_region(r):
     path = f'/{r["slug"]}/'
     items = [("Home", "/"), (r["name"], None)]
-    if r["slug"] in REGION_IMAGES:
+    if r["slug"] in REGION_IMAGES and have_img(f'local/region-{r["slug"]}.webp'):
         r_img, r_alt = f'local/region-{r["slug"]}.webp', REGION_IMAGES[r["slug"]]
     else:  # no area photo yet: use the homepage photo
         r_img, r_alt = "hero-team.webp", "Three people in a print workshop wearing custom printed t-shirts and a hoodie with bold graphic designs"
@@ -547,7 +559,7 @@ def build_local(t, r, idx):
     body = "\n\n".join([
         page_hero(items, f"{t['eyebrow']} · {r['name']}", fill(t["h1_local"], r), lead,
                   *((f'local/{r["slug"]}-{t["slug"]}.webp', LOCAL_IMAGES[(r["slug"], t["slug"])])
-                    if (r["slug"], t["slug"]) in LOCAL_IMAGES else (t["image"], t["alt"]))),
+                    if (r["slug"], t["slug"]) in LOCAL_IMAGES and have_img(f'local/{r["slug"]}-{t["slug"]}.webp') else (t["image"], t["alt"]))),
         ideas_section(t, f"What we can print for you in {r['name']}."),
         steps_section(),
         f"""    <section class="section section--warm">
