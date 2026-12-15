@@ -85,6 +85,8 @@ def page(path, title, description, body, jsonld=None, priority="0.7", scripts=""
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#950000">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jelo">
+  <meta property="og:locale" content="en_GB">
   <meta property="og:url" content="{url}">
   <meta property="og:title" content="{e(title)}">
   <meta property="og:description" content="{e(description)}">
@@ -125,6 +127,7 @@ def page(path, title, description, body, jsonld=None, priority="0.7", scripts=""
         <div class="footer__brand">
           {LOGO.format(cls=" logo--footer")}
           <p>{e(SITE["tagline"])}.</p>
+          <p class="footer__base">Based in {e(SITE["base_town"])}, {e(SITE["base_county"])}. Printing for north Essex and south Suffolk.</p>
         </div>
         <div class="footer__col">
           <h4>What we print</h4>
@@ -321,7 +324,7 @@ def topic_cards(region=None):
     for t in TOPICS:
         href = f'/{region["slug"]}/{t["slug"]}/' if region else f'/{t["slug"]}/'
         title = t["name"]
-        img, alt = (f'local/{region["slug"]}-{t["slug"]}.webp', LOCAL_IMAGES[(region["slug"], t["slug"])]) if region else (t["image"], t["alt"])
+        img, alt = (f'local/{region["slug"]}-{t["slug"]}.webp', LOCAL_IMAGES[(region["slug"], t["slug"])]) if region and (region["slug"], t["slug"]) in LOCAL_IMAGES else (t["image"], t["alt"])
         cards.append(f"""          <li>
             <a class="card card--link" href="{href}">
               <img class="card__img" src="/assets/images/{img}" width="900" height="600" alt="{e(alt)}" loading="lazy">
@@ -366,6 +369,36 @@ def printshow_section():
 # ---------------------------------------------------------------------------
 # Pages
 # ---------------------------------------------------------------------------
+def business_ld(area_regions=None):
+    """LocalBusiness schema. Service-area business: town-level address, no street."""
+    regions = area_regions or REGIONS
+    served = [{"@type": "City", "name": r["name"], "containedInPlace": {"@type": "AdministrativeArea", "name": r["county"]}} for r in regions]
+    if not area_regions:
+        served += [{"@type": "AdministrativeArea", "name": "Essex"}, {"@type": "AdministrativeArea", "name": "Suffolk"}]
+    lat, lng = SITE["geo"]
+    return {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "@id": SITE["domain"] + "/#business",
+        "name": SITE["name"],
+        "url": SITE["domain"] + "/",
+        "telephone": SITE["phone_link"],
+        "email": SITE["email"],
+        "description": f"{SITE['tagline']}: custom t-shirts, workwear, hoodies, embroidery and personalised apparel, based in {SITE['base_town']}, {SITE['base_county']}.",
+        "image": SITE["domain"] + "/assets/images/hero-team.webp",
+        "logo": SITE["domain"] + "/assets/jelo-logo.svg",
+        "address": {"@type": "PostalAddress", "addressLocality": SITE["base_town"], "addressRegion": SITE["base_county"],
+                    "postalCode": SITE["base_postcode_area"], "addressCountry": "GB"},
+        "geo": {"@type": "GeoCoordinates", "latitude": lat, "longitude": lng},
+        "areaServed": served,
+        "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Custom printing",
+            "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": t["name"], "url": f'{SITE["domain"]}/{t["slug"]}/'}} for t in TOPICS],
+        },
+    }
+
+
 def build_home():
     service_cards = []
     for i, (title, desc, img, alt, href) in enumerate(SERVICES, 1):
@@ -382,7 +415,7 @@ def build_home():
     body = f"""    <section class="hero">
       <div class="container hero__inner">
         <div class="hero__text">
-          <p class="eyebrow">{e(SITE["tagline"])}</p>
+          <p class="eyebrow">{e(SITE["tagline"])} · {e(SITE["base_town"])}, {e(SITE["base_county"])}</p>
           <h1>Your brand, on everything your team wears.</h1>
           <p class="lead">Workwear, t-shirts, hoodies and personalised apparel. From a single custom gift to a full team order, give us a call and we’ll talk you through it.</p>
           <div class="cta-row">
@@ -432,7 +465,7 @@ def build_home():
         <div class="section-head">
           <p class="eyebrow">Areas we cover</p>
           <h2>Printing for Essex and Suffolk.</h2>
-          <p class="sub">We print for people and businesses in and around Colchester, Chelmsford and Ipswich.</p>
+          <p class="sub">We’re based in {e(SITE["base_town"])} and print for people and businesses across north Essex and south Suffolk, including {e(join_towns([r["name"] for r in REGIONS if r["name"] != SITE["base_town"]]))}.</p>
         </div>
         <ul class="link-list link-list--areas">
 {region_links}
@@ -440,19 +473,9 @@ def build_home():
       </div>
     </section>
 """
-    org = {
-        "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        "name": SITE["name"],
-        "url": SITE["domain"] + "/",
-        "telephone": SITE["phone_link"],
-        "email": SITE["email"],
-        "description": SITE["tagline"],
-        "image": SITE["domain"] + "/assets/images/hero-team.webp",
-        "areaServed": [{"@type": "City", "name": r["name"]} for r in REGIONS],
-    }
-    page("/", "Jelo — Custom printing & personalised apparel",
-         f"Jelo prints workwear, custom t-shirts, hoodies and personalised apparel in Colchester, Chelmsford and Ipswich. Call {SITE['phone_display']}.",
+    org = business_ld()
+    page("/", f"Custom T-Shirt Printing & Workwear in {SITE['base_town']}, {SITE['base_county']} | Jelo",
+         f"Custom t-shirts, workwear, hoodies and personalised apparel from Jelo in {SITE['base_town']}, Essex. Serving Braintree, Colchester, Chelmsford, Sudbury and beyond. Call {SITE['phone_display']}.",
          body, [org], priority="1.0", scripts=f'  <script type="module" src="/assets/printshow.js?v={V_PRINT}"></script>')
 
 
@@ -475,10 +498,14 @@ def build_topic(t):
 def build_region(r):
     path = f'/{r["slug"]}/'
     items = [("Home", "/"), (r["name"], None)]
+    if r["slug"] in REGION_IMAGES:
+        r_img, r_alt = f'local/region-{r["slug"]}.webp', REGION_IMAGES[r["slug"]]
+    else:  # no area photo yet: use the homepage photo
+        r_img, r_alt = "hero-team.webp", "Three people in a print workshop wearing custom printed t-shirts and a hoodie with bold graphic designs"
     hero = page_hero(items, f"{r['name']}, {r['county']}", f"Custom printing & personalised apparel in {r['name']}.",
-                     r["intro"], f'local/region-{r["slug"]}.webp', REGION_IMAGES[r["slug"]])
-    hero = hero.replace(f'hero__img--wide" src="/assets/images/local/region-{r["slug"]}.webp" width="900" height="600"',
-                        f'hero__img--wide" src="/assets/images/local/region-{r["slug"]}.webp" width="1000" height="1000"')
+                     r["intro"], r_img, r_alt)
+    hero = hero.replace(f'hero__img--wide" src="/assets/images/{r_img}" width="900" height="600"',
+                        f'hero__img--wide" src="/assets/images/{r_img}" width="1000" height="1000"')
     towns = "".join(f"<li>{e(x)}</li>" for x in r["towns"])
     body = "\n\n".join([
         hero,
@@ -505,7 +532,7 @@ def build_region(r):
     ])
     page(path, f"Custom T-Shirt Printing & Personalised Apparel in {r['name']} | Jelo",
          f"Custom t-shirts, workwear and personalised apparel in {r['name']}, {r['county']}. Hen and stag tees, baby showers, pyjamas and more. Call {SITE['phone_display']}.",
-         body, [crumbs_ld(items[:1] + [(r["name"], path)])], priority="0.8")
+         body, [crumbs_ld(items[:1] + [(r["name"], path)]), business_ld([r])], priority="0.8")
 
 
 def build_local(t, r, idx):
@@ -519,7 +546,8 @@ def build_local(t, r, idx):
     other_regions = [(f"{t['name']} in {x['name']}", f'/{x["slug"]}/{t["slug"]}/') for x in REGIONS if x is not r]
     body = "\n\n".join([
         page_hero(items, f"{t['eyebrow']} · {r['name']}", fill(t["h1_local"], r), lead,
-                  f'local/{r["slug"]}-{t["slug"]}.webp', LOCAL_IMAGES[(r["slug"], t["slug"])]),
+                  *((f'local/{r["slug"]}-{t["slug"]}.webp', LOCAL_IMAGES[(r["slug"], t["slug"])])
+                    if (r["slug"], t["slug"]) in LOCAL_IMAGES else (t["image"], t["alt"]))),
         ideas_section(t, f"What we can print for you in {r['name']}."),
         steps_section(),
         f"""    <section class="section section--warm">

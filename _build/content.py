@@ -13,12 +13,49 @@ SITE = {
     "phone_link": "+447395441006",
     "email": "hello@jelo.design",
     "tagline": "Custom printing & personalised apparel",
+    # Where Jelo is based. No street address is shown (service-area business).
+    "base_town": "Halstead",
+    "base_county": "Essex",
+    "base_postcode_area": "CO9",
+    "geo": (51.9449, 0.6390),  # Halstead town centre
 }
 
 # ---------------------------------------------------------------------------
 # Areas
 # ---------------------------------------------------------------------------
 REGIONS = [
+    {
+        "slug": "halstead",
+        "name": "Halstead",
+        "county": "Essex",
+        "towns": ["Sible Hedingham", "Castle Hedingham", "Earls Colne", "Gosfield", "Colne Engaine", "Great Yeldham"],
+        "intro": "Jelo is based in Halstead, so this is home turf. Custom t-shirts, workwear, hoodies and personalised apparel for Halstead and the Colne Valley, from one-off gifts to full team orders. Give us a call and we’ll help you get it right.",
+        "area": "We’re based in Halstead and print for people and businesses all around it, including Sible Hedingham, Castle Hedingham, Earls Colne, Gosfield, Colne Engaine and Great Yeldham. Being local, collection is easy. Just give us a call.",
+    },
+    {
+        "slug": "braintree",
+        "name": "Braintree",
+        "county": "Essex",
+        "towns": ["Bocking", "Great Notley", "Rayne", "Black Notley", "Cressing", "Silver End"],
+        "intro": "Custom printed t-shirts, workwear and personalised apparel for Braintree, just down the road from our base in Halstead. Team uniforms, hen and stag tees, baby shower gifts and more. One call and we’ll take it from there.",
+        "area": "We print for customers across Braintree and nearby, including Bocking, Great Notley, Rayne, Black Notley, Cressing and Silver End. We’re only a short drive away in Halstead, so call us to talk about your order and collection or delivery.",
+    },
+    {
+        "slug": "witham",
+        "name": "Witham",
+        "county": "Essex",
+        "towns": ["Hatfield Peverel", "Kelvedon", "Rivenhall", "Wickham Bishops", "Terling", "Feering"],
+        "intro": "Printed and personalised clothing for Witham and the villages around it: branded workwear for local businesses, matching tees for parties and personalised pieces made just for you. Give us a call and tell us what you’re after.",
+        "area": "We work with customers in Witham and nearby, including Hatfield Peverel, Kelvedon, Rivenhall, Wickham Bishops, Terling and Feering. Call us to chat about your order and the easiest way to get it to you.",
+    },
+    {
+        "slug": "sudbury",
+        "name": "Sudbury",
+        "county": "Suffolk",
+        "towns": ["Long Melford", "Lavenham", "Great Cornard", "Bures", "Glemsford", "Clare"],
+        "intro": "Custom t-shirts, workwear and personalised apparel for Sudbury and the Stour Valley, a short hop over the border from our base in Halstead. From stag do tees to staff uniforms, we make it simple: just give us a call.",
+        "area": "We print for people and businesses in Sudbury and across the Stour Valley, including Long Melford, Lavenham, Great Cornard, Bures, Glemsford and Clare. Call us to talk about your order and collection or delivery.",
+    },
     {
         "slug": "colchester",
         "name": "Colchester",
