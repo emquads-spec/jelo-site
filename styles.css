@@ -488,3 +488,23 @@ li.card:hover .card__img { transform: scale(1.025); }
 .section--warm .services--four .card { background: var(--white); }
 @media (max-width: 1000px) { .services--four { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 640px) { .services--four { grid-template-columns: 1fr; } }
+/* A lone last card in the 3-column grid spans the full row, image beside the text */
+@media (min-width: 1001px) {
+  .services > li:last-child:nth-child(3n+1) { grid-column: 1 / -1; display: flex; }
+  .services > li:last-child:nth-child(3n+1) > .card {
+    display: grid; grid-template-columns: calc((100% - 48px) / 3 * 1.2) 1fr;
+    column-gap: 40px; row-gap: 12px; align-content: center;
+  }
+  .services > li:last-child:nth-child(3n+1) > .card > .card__img { grid-row: 1 / span 5; align-self: center; }
+  .services > li:last-child:nth-child(3n+1) > .card > :not(.card__img) { grid-column: 2; }
+  .services > li:last-child:nth-child(3n+1) > .card > .card__num { align-self: end; }
+}
+@media (min-width: 641px) and (max-width: 1000px) {
+  .services > li:last-child:nth-child(2n+1) { grid-column: 1 / -1; display: flex; }
+  .services > li:last-child:nth-child(2n+1) > .card {
+    display: grid; grid-template-columns: calc((100% - 24px) / 2) 1fr;
+    column-gap: 28px; row-gap: 12px; align-content: center;
+  }
+  .services > li:last-child:nth-child(2n+1) > .card > .card__img { grid-row: 1 / span 5; align-self: center; }
+  .services > li:last-child:nth-child(2n+1) > .card > :not(.card__img) { grid-column: 2; }
+}

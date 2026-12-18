@@ -457,7 +457,6 @@ def build_home():
         <ul class="services">
 {chr(10).join(service_cards)}
         </ul>
-        <p class="services-more">Looking for personalised mugs, coasters, keyrings or photo gifts? <a class="link-arrow" href="/{SUBLIMATION["slug"]}/">See personalised gifts <span aria-hidden="true">→</span></a></p>
       </div>
     </section>
 

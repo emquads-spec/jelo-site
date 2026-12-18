@@ -313,6 +313,7 @@ SERVICES = [
     ("Personalised Apparel", "Names, numbers and one-off designs. Perfect for gifts and special occasions.", "personalised.webp", "A personalised printed t-shirt folded in a gift box with a red ribbon", "/fun-stuff/"),
     ("Embroidery", "Stitched logos on polos, caps and jackets for a premium finish.", "embroidery.webp", "An embroidery machine stitching an emblem onto a burgundy cap", None),
     ("Team & Event Wear", "Matching kit for sports clubs, events and parties.", "teamwear.webp", "Matching burgundy and white team shirts hanging in a changing room", None),
+    ("Personalised Gifts", "Photo mugs, coasters, keyrings, cushions and more, printed in full colour by sublimation.", "gifts.webp", "A personalised photo mug next to a mug heat press, with photo mugs and coasters on a workshop bench", "/personalised-gifts/"),
 ]
 
 STEPS = [
