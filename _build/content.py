@@ -326,7 +326,7 @@ STEPS = [
 # (files in assets/images/local/, named region-<area>.webp and <area>-<topic>.webp)
 # ---------------------------------------------------------------------------
 REGION_IMAGES = {
-    "halstead": "A shop window on a sloping historic market-town high street with old brick and timber buildings, displaying custom printed t-shirts and a hoodie on mannequin forms",
+    "halstead": "A shop owner on a historic market-town high street in a cream t-shirt printed with a watermill and the word Halstead",
     "braintree": "Matching custom printed red and white football team shirts with numbers hanging on pegs in a changing room",
     "witham": "Printed t-shirts and embroidered aprons hanging at a riverside café counter with coffee cups",
     "sudbury": "A printed hoodie, t-shirt and sweatshirt draped over a wooden boardwalk rail across green water meadows",
