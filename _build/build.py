@@ -12,7 +12,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-from content import SITE, REGIONS, TOPICS, SERVICES, STEPS, REGION_IMAGES, LOCAL_IMAGES, TOPIC_PAGE_IMAGES, CARD_IMAGES  # noqa: E402
+from content import SITE, REGIONS, TOPICS, SERVICES, STEPS, REGION_IMAGES, LOCAL_IMAGES, TOPIC_PAGE_IMAGES, CARD_IMAGES, SUBLIMATION  # noqa: E402
 
 SPRITE = open(os.path.join(HERE, "sprite.html"), encoding="utf-8").read()
 TODAY = datetime.date.today().isoformat()
@@ -75,6 +75,7 @@ def page(path, title, description, body, jsonld=None, priority="0.7", scripts=""
     if jsonld:
         ld = "\n".join(f'  <script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in jsonld)
     topic_links = "\n".join(f'            <li><a href="/{t["slug"]}/">{e(t["name"])}</a></li>' for t in TOPICS)
+    topic_links += f'\n            <li><a href="/{SUBLIMATION["slug"]}/">{e(SUBLIMATION["name"])}</a></li>'
     region_links = "\n".join(f'            <li><a href="/{r["slug"]}/">{e(r["name"])}</a></li>' for r in REGIONS)
     extra_scripts = "\n" + scripts if scripts else ""
     doc = f"""<!DOCTYPE html>
@@ -110,6 +111,7 @@ def page(path, title, description, body, jsonld=None, priority="0.7", scripts=""
       <nav class="nav__links" aria-label="Main">
         <a href="/#services">Services</a>
         <a href="/#occasions">Occasions</a>
+        <a href="/personalised-gifts/">Gifts</a>
         <a href="/#areas">Areas</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -404,7 +406,8 @@ def business_ld(area_regions=None):
         "hasOfferCatalog": {
             "@type": "OfferCatalog",
             "name": "Custom printing",
-            "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": t["name"], "url": f'{SITE["domain"]}/{t["slug"]}/'}} for t in TOPICS],
+            "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": t["name"], "url": f'{SITE["domain"]}/{t["slug"]}/'}} for t in TOPICS]
+                + [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Personalised gifts and sublimation printing", "url": f'{SITE["domain"]}/{SUBLIMATION["slug"]}/'}}],
         },
     }
 
@@ -454,6 +457,7 @@ def build_home():
         <ul class="services">
 {chr(10).join(service_cards)}
         </ul>
+        <p class="services-more">Looking for personalised mugs, coasters, keyrings or photo gifts? <a class="link-arrow" href="/{SUBLIMATION["slug"]}/">See personalised gifts <span aria-hidden="true">→</span></a></p>
       </div>
     </section>
 
@@ -505,6 +509,69 @@ def build_topic(t):
     page(path, f"{t['name']} — custom printing | Jelo",
          f"{t['intro'][:140].rsplit(' ', 1)[0]}… Call {SITE['phone_display']}.",
          body, [crumbs_ld(items[:1] + [(t["name"], path)]), faq_ld(t["faqs"])], priority="0.8")
+
+
+def build_sublimation():
+    g = SUBLIMATION
+    path = f'/{g["slug"]}/'
+    items = [("Home", "/"), (g["name"], None)]
+    cats = "\n".join(
+        f"""          <li class="card card--plain">
+            <span class="card__num">{i:02d}</span>
+            <h3>{e(title)}</h3>
+            <p>{e(desc)}</p>
+            <ul class="card__list">{"".join(f"<li>{e(x)}</li>" for x in products)}</ul>
+          </li>""" for i, (title, desc, products) in enumerate(g["categories"], 1))
+    how = "\n".join(
+        f"""          <li class="card card--plain">
+            <h3>{e(t)}</h3>
+            <p>{e(d)}</p>
+          </li>""" for t, d in g["how"])
+    body = "\n\n".join([
+        page_hero(items, g["eyebrow"], g["h1"], g["intro"], g["image"], g["alt"]),
+        f"""    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">What we can personalise</p>
+          <h2>Gifts for every occasion.</h2>
+          <p class="sub">Everything we can print by sublimation. Something you want isn’t here? <a href="{TEL}">Give us a call</a> and ask.</p>
+        </div>
+        <ul class="services">
+{cats}
+        </ul>
+      </div>
+    </section>""",
+        f"""    <section class="section section--warm">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">About sublimation</p>
+          <h2>Why it’s great for gifts.</h2>
+        </div>
+        <ul class="services services--four">
+{how}
+        </ul>
+      </div>
+    </section>""",
+        steps_section(),
+        faq_section(g["faqs"]),
+        links_section("You might also like", "More personalised printing.",
+                      [(t["name"], f'/{t["slug"]}/') for t in TOPICS if t["slug"] in ("fun-stuff", "baby-showers", "hen-parties", "workwear")]),
+    ])
+    service_ld = {
+        "@context": "https://schema.org", "@type": "Service",
+        "name": "Personalised gifts and sublimation printing",
+        "serviceType": "Sublimation printing",
+        "provider": {"@id": SITE["domain"] + "/#business"},
+        "areaServed": [{"@type": "City", "name": r["name"]} for r in REGIONS],
+        "url": SITE["domain"] + path,
+        "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Personalised gifts",
+                            "itemListElement": [{"@type": "OfferCatalog", "name": c[0],
+                                                 "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Product", "name": x}} for x in c[2]]}
+                                                for c in g["categories"]]},
+    }
+    page(path, f"Personalised Mugs, Coasters & Photo Gifts in {SITE['base_town']}, Essex | Jelo",
+         f"Personalised mugs, coasters, keyrings, cushions, photo slates and more, sublimation printed by Jelo in {SITE['base_town']}. One-offs and bulk orders. Call {SITE['phone_display']}.",
+         body, [crumbs_ld(items[:1] + [(g["name"], path)]), faq_ld(g["faqs"]), service_ld], priority="0.8")
 
 
 def build_region(r):
@@ -610,6 +677,7 @@ if __name__ == "__main__":
     build_home()
     for t in TOPICS:
         build_topic(t)
+    build_sublimation()
     for r in REGIONS:
         build_region(r)
     for ri, r in enumerate(REGIONS):

@@ -451,3 +451,47 @@ CARD_IMAGES = {
     ("chelmsford", "toddler-pyjamas"): "Cousins in matching snowflake-print pyjamas on Christmas Eve",
     ("ipswich", "toddler-pyjamas"): "A toddler in fox-print pyjamas laughing in a pillow fight",
 }
+
+# Single page: personalised gifts made by sublimation printing (/personalised-gifts/)
+SUBLIMATION = {
+    "slug": "personalised-gifts",
+    "name": "Personalised Gifts",
+    "eyebrow": "Sublimation printing · personalised gifts",
+    "h1": "Personalised mugs, coasters and gifts, printed to last.",
+    "intro": "Photos, names, logos and designs printed in full colour on mugs, coasters, keyrings, cushions and much more. One-off presents, wedding and party favours, or branded gifts for your business. Give us a call and tell us what you have in mind.",
+    "how": [
+        ("Full colour, photo quality", "Sublimation prints every colour and the finest detail, so family photos, pets and colourful artwork come out sharp and bright."),
+        ("Part of the surface", "The ink is heat-pressed into the coating or fabric, so it becomes part of the item. It won’t peel, crack or feel raised like a sticker."),
+        ("Made for light items", "It works on white or light-coloured items that are made of polyester or have a special coating. For cotton and dark garments we use our other print methods."),
+        ("One-offs welcome", "Order a single personalised gift or a batch for a wedding, team, event or business."),
+    ],
+    "categories": [
+        ("Mugs & drinkware", "Everyday mugs and drinkware with your photo, name or design.", [
+            "Ceramic mugs (11oz and 15oz)", "Colour-changing magic mugs", "Latte mugs", "Enamel camping mugs",
+            "Stainless steel travel mugs", "Water bottles", "Tumblers", "Frosted glass cans and glasses"]),
+        ("Home & kitchen", "Practical pieces for the home that make thoughtful presents.", [
+            "Coasters (hardboard, ceramic and slate)", "Placemats", "Glass chopping boards", "Tea towels",
+            "Aprons", "Cushion covers", "Ceramic tiles", "Fridge magnets", "Clocks"]),
+        ("Photo gifts & keepsakes", "Turn a favourite photo into something to keep.", [
+            "Photo slates", "Metal photo panels", "Photo frames", "Jigsaw puzzles",
+            "Keyrings", "Bookmarks", "Christmas baubles and hanging decorations", "Memorial and remembrance gifts"]),
+        ("Clothing & textiles", "Full-colour prints on polyester and light fabrics.", [
+            "Polyester t-shirts", "Sports and running tops", "Baby bodysuits and bibs", "Socks",
+            "Fleece blankets and throws", "Tote bags", "Lanyards", "Bandanas"]),
+        ("Pets", "Gifts for pets and the people who love them.", [
+            "Pet ID tags", "Pet bandanas", "Pet portrait cushions", "Pet portrait mugs and slates"]),
+        ("Business & events", "Branded items for your business, team or event.", [
+            "Branded mugs for staff and clients", "Mouse mats", "Name badges", "Metal signs",
+            "Awards and plaques", "Wedding and party favours", "Lanyards for events"]),
+    ],
+    "faqs": [
+        ("What is sublimation printing?", "It uses heat to turn special inks into a gas that bonds with a polyester coating or fabric. The print becomes part of the item, so it stays bright and smooth instead of sitting on top."),
+        ("Can you print my own photos?", "Yes. Send us your photo and we’ll let you know if it’s good enough to print clearly. Most phone photos work well."),
+        ("Can you sublimate on cotton or dark items?", "Sublimation only works on white or light items made of polyester or with a special coating. For cotton or dark clothing, we use our other print methods instead, so just ask."),
+        ("Can I order just one?", "Yes. One-off personalised gifts are no problem, and we can also do larger batches for weddings, teams and businesses."),
+        ("Are the mugs dishwasher safe?", "Sublimated mugs hold up well, but care advice depends on the mug. We’ll tell you how to look after yours when you order."),
+        ("Something you want isn’t listed?", "We can sublimate onto lots of other items. Give us a call and ask."),
+    ],
+    "image": "local/topic-personalised-gifts.webp",
+    "alt": "A table of personalised sublimation printed gifts, including photo mugs, coasters, a photo slate, a keyring and a cushion",
+}
