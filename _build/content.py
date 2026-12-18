@@ -427,7 +427,7 @@ CARD_IMAGES = {
     ("witham", "workwear"): "Teal printed polo shirts folded beside cleaning supplies in the back of a van",
     ("sudbury", "workwear"): "A dog groomer in a branded purple tunic brushing a spaniel in her salon",
     ("colchester", "workwear"): "A delivery driver, a young Black man in a branded red printed hoodie, carrying parcels from his van",
-    ("chelmsford", "workwear"): "A pub landlord and two bar staff in matching black embroidered polo shirts behind a traditional pub bar",
+    ("chelmsford", "workwear"): "A pub landlord and two bar staff in matching black polo shirts with an embroidered logo",
     ("ipswich", "workwear"): "A decorator, a middle-aged man in a branded white printed work t-shirt, painting a living room wall with a roller",
     ("halstead", "fun-stuff"): "An older couple on a country walk wearing matching personalised printed caps",
     ("braintree", "fun-stuff"): "A teenage girl kneeling to hug her spaniel, which wears a personalised printed name bandana, on a front doorstep",
